@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Book Now — Al-Majeed Hospital</title>
+    <meta
+      name="description"
+      content="Book an appointment — frontend demo with client-side validation, loading screen, and success confirmation."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *{
+        text-decoration: none;
+      }
+      :root {
+        --bg: #efefef;
+        --card: #ffffff;
+        --muted: #475569;
+        --text: #0f172a;
+        --primary: #10b981;
+        --accent: #0ea5e9;
+        --danger: #ef4444;
+        --border: #e6e9ee;
+        --radius: 14px;
+        --r-sm: 10px;
+        --container: 1100px;
+        --shadow: 0 12px 30px rgba(2, 6, 23, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      .container {
+        width: min(var(--container), 100% - 2rem);
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      /* header */
+      header {
+        background: #fff;
+        border-radius: 12px;
+        margin: 1.1rem auto;
+        padding: 0.6rem 1rem;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 800;
+      }
+      .logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--accent), #1d4ed8);
+        color: #fff;
+      }
+      .top-controls {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .btn {
+        padding: 0.55rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .btn-primary {
+        background: linear-gradient(180deg, var(--primary), #059669);
+        color: #fff;
+        box-shadow: var(--shadow);
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      /* layout */
+      .page {
+        display: grid;
+        grid-template-columns: 1fr 480px;
+        gap: 1.1rem;
+        align-items: start;
+        margin-top: 1rem;
+      }
+      @media (max-width: 1000px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+        .aside {
+          order: 2;
+        }
+      }
+      .panel {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 1.2rem;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+      .hero-left {
+        padding: 1rem 1rem 0 1rem;
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 0.3rem 0.6rem;
+        border-radius: 999px;
+        background: #f0fff6;
+        color: #065f46;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin: 0.6rem 0;
+      }
+      p.lead {
+        color: var(--muted);
+        max-width: 56ch;
+      }
+      /* form */
+      form .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      label {
+        display: block;
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.75rem 0.85rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+        font-size: 1rem;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .field {
+        margin-bottom: 0.7rem;
+      }
+      .field.full {
+        grid-column: 1/-1;
+      }
+      .hint {
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .error {
+        color: var(--danger);
+        font-size: 0.84rem;
+        display: none;
+      }
+      .field.invalid .error {
+        display: block;
+      }
+      .actions {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        margin-top: 0.6rem;
+      }
+      /* aside */
+      .aside .kpis {
+        display: flex;
+        gap: 0.6rem;
+        justify-content: space-between;
+        margin-top: 1rem;
+      }
+      .kpi {
+        flex: 1;
+        background: linear-gradient(180deg, #fff, #fbfbfb);
+        border-radius: 12px;
+        padding: 0.8rem;
+        text-align: center;
+        border: 1px solid var(--border);
+      }
+      .kpi .num {
+        font-weight: 800;
+        font-size: 1.2rem;
+      }
+      .kpi .label {
+        color: var(--muted);
+        font-size: 0.87rem;
+      }
+      /* loading overlay */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.9);
+        z-index: 200;
+      }
+      .overlay.active {
+        display: flex;
+      }
+      .loader {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .ring {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 10px solid #f3f3f3;
+        border-top-color: var(--accent);
+        animation: spin 1s linear infinite;
+        box-shadow: 0 6px 18px rgba(14, 165, 233, 0.08);
+      }
+      .dots {
+        display: flex;
+        gap: 0.6rem;
+        position: absolute;
+        bottom: -18px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #e5e7eb;
+        box-shadow: 0 4px 8px rgba(2, 6, 23, 0.06);
+      }
+      .dot.red {
+        background: #ef4444;
+      }
+      .dot.blue {
+        background: var(--accent);
+      }
+      .dot.green {
+        background: var(--primary);
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      /* success screen */
+      .success-screen {
+        display: none;
+        padding: 1.2rem;
+        text-align: center;
+      }
+      .success-screen.active {
+        display: block;
+      }
+      .success-icon {
+        width: 120px;
+        height: 120px;
+        border-radius: 20px;
+        margin: 0 auto 1rem;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, #ecfdf5, #dcfce7);
+        border: 3px solid rgba(16, 185, 129, 0.15);
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        border: 2px solid rgba(16, 185, 129, 0.25);
+        font-weight: 800;
+        color: var(--primary);
+        margin-top: 0.6rem;
+      }
+      /* map panel (Contact preview) */
+      .map {
+        width: 100%;
+        height: 180px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #e6fffa, #ecfeff);
+        display: block;
+        border: 1px solid var(--border);
+      }
+      /* small helper */
+      .muted {
+        color: var(--muted);
+      }
+      .sr-only {
+        position: absolute;
+        left: -9999px;
+      }
+      footer {
+        margin: 1.2rem auto 2rem;
+        max-width: var(--container);
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- top header -->
+    <header class="container" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden>AA</div>
+        <div>Al-Majeed Hospital</div>
+      </div>
+      <div class="top-controls" aria-hidden>
+        <div class="muted">Eleyele Community, Oke Yidi, Ede</div>
+        <a class="btn btn-ghost" href="index.html">Back to Home</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page">
+        <!-- left: booking form / success -->
+        <section class="panel">
+          <div class="hero-left">
+            <span class="eyebrow">BOOK WITH US</span>
+            <h1>We are here to help you live healthy.</h1>
+            <p class="lead">
+              Fill the form to request an appointment. We'll confirm
+              availability and send details to your email or phone.
+            </p>
+          </div>
+
+          <!-- FORM -->
+          <form id="bookingForm" novalidate>
+            <div class="grid" style="margin-top: 1rem">
+              <div class="field">
+                <label for="name">Full name <span aria-hidden>*</span></label>
+                <input id="name" name="name" required placeholder="Your name" />
+                <div class="error">Please enter your full name.</div>
+              </div>
+
+              <div class="field">
+                <label for="email"
+                  >Email address <span aria-hidden>*</span></label
+                >
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="you@domain.com"
+                />
+                <div class="error">Please enter a valid email address.</div>
+              </div>
+
+              <div class="field">
+                <label for="phone"
+                  >Phone number <span aria-hidden>*</span></label
+                >
+                <input
+                  id="phone"
+                  name="phone"
+                  required
+                  placeholder="+234 800 000 0000"
+                />
+                <div class="error">Please enter a valid phone number.</div>
+              </div>
+
+              <div class="field">
+                <label for="doctor">Preferred Doctor</label>
+                <select id="doctor" name="doctor">
+                  <option value="">-- Any available --</option>
+                  <option>Dr. AbdulGafar Oyedele — Gynaecologist</option>
+                  <option>Dr. Esther Maria — Dentist</option>
+                  <option>Dr. Musa — General Surgeon</option>
+                </select>
+                <div class="hint">
+                  You can choose a doctor, or leave empty for any available
+                  specialist.
+                </div>
+              </div>
+
+              <div class="field full">
+                <label for="message">Reason for visit / Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Short description (optional)"
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="location">Location</label>
+                <input
+                  id="location"
+                  name="location"
+                  placeholder="E.g. Eleyele, Ede"
+                />
+              </div>
+
+              <div class="field">
+                <label for="date"
+                  >Preferred date <span aria-hidden>*</span></label
+                >
+                <input id="date" name="date" type="date" required />
+                <div class="error">Please choose a date (today or later).</div>
+              </div>
+
+              <div class="field full">
+                <label>Consent</label>
+                <div class="hint">
+                  By submitting you agree to be contacted about this
+                  appointment.
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                BOOK NOW
+              </button>
+              <button type="reset" class="btn btn-ghost">Reset</button>
+            </div>
+          </form>
+
+          <!-- SUCCESS SCREEN (hidden initially) -->
+          <article id="success" class="success-screen" aria-live="polite">
+            <div class="success-icon" role="img" aria-hidden>
+              <!-- you can replace with a vector/PNG -->
+              <svg
+                width="72"
+                height="72"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="12" cy="12" r="10" fill="#ecfdf5" />
+                <path
+                  d="M7 12.5l2.5 2.5L17 8"
+                  stroke="#059669"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h2>Your Appointment Has Been Booked</h2>
+            <p class="muted">
+              We've received your request and will confirm the exact time via
+              SMS / Email shortly.
+            </p>
+            <div class="badge" id="refBadge">REF: --</div>
+            <div style="margin-top: 1rem">
+              <a href="index.html" class="btn btn-ghost">Back to Home</a>
+              <button id="newBook" class="btn btn-primary">Book Another</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- right: aside (kpis + contact preview + map) -->
+        <aside class="aside">
+          <div class="panel">
+            <h3 style="margin: 0 0 0.5rem 0">Book With Us</h3>
+            <p class="hint" style="margin: 0 0 1rem 0">
+              Emergency? Call <strong>+234 701 045 5020</strong>
+            </p>
+
+            <div class="kpis">
+              <div class="kpi">
+                <div class="num" data-count="246">0</div>
+                <div class="label">Happy Patients</div>
+              </div>
+              <div class="kpi">
+                <div class="num" data-count="29">0</div>
+                <div class="label">Branches</div>
+              </div>
+              <div class="kpi">
+                <div class="num" data-count="30">0</div>
+                <div class="label">Senior Doctors</div>
+              </div>
+            </div>
+
+            <hr
+              style="
+                border: none;
+                border-top: 1px solid var(--border);
+                margin: 1rem 0;
+              "
+            />
+
+            <h4 style="margin: 0 0.2rem 0.6rem 0">Contact / Location</h4>
+            <div style="display: grid; gap: 0.6rem">
+              <div
+                style="
+                  background: #e6fffa;
+                  padding: 0.8rem;
+                  border-radius: 12px;
+                  border: 1px solid var(--border);
+                "
+              >
+                <div style="font-weight: 700">Emergency</div>
+                <div class="muted">+234 701 045 5020</div>
+              </div>
+
+              <div
+                style="
+                  background: #fff;
+                  padding: 0.8rem;
+                  border-radius: 12px;
+                  border: 1px solid var(--border);
+                "
+              >
+                <div style="font-weight: 700">Location</div>
+                <div class="muted">
+                  13, Eleyele St, Off Abere Road, Oke Yidi, Ede, Osun State
+                </div>
+              </div>
+
+              <div
+                style="
+                  background: #fff;
+                  padding: 0.8rem;
+                  border-radius: 12px;
+                  border: 1px solid var(--border);
+                "
+              >
+                <div style="font-weight: 700">Email</div>
+                <div class="muted">info@almajeedhospital.ng</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem">
+              <!-- placeholder map — replace with your embedded map screenshot or iframe -->
+              <div
+                class="map"
+                role="img"
+                aria-label="Map showing hospital location"
+              >
+                <!-- Example: insert <iframe src="https://www.google.com/maps/..." /> instead -->
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- KPIs repeated (bottom) -->
+    <section class="container" style="margin-top: 1rem">
+      <div
+        class="panel"
+        style="
+          display: flex;
+          gap: 1rem;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div style="display: flex; gap: 1.2rem; align-items: center">
+          <div style="font-weight: 800; font-size: 1.05rem">
+            +<span id="bott-kpi-1">246</span>
+          </div>
+          <div class="muted">Happy Patients</div>
+        </div>
+        <div style="display: flex; gap: 1.2rem; align-items: center">
+          <div style="font-weight: 800; font-size: 1.05rem">
+            +<span id="bott-kpi-2">29</span>
+          </div>
+          <div class="muted">Branches</div>
+        </div>
+        <div style="display: flex; gap: 1.2rem; align-items: center">
+          <div style="font-weight: 800; font-size: 1.05rem">
+            +<span id="bott-kpi-3">30</span>
+          </div>
+          <div class="muted">Senior Doctors</div>
+        </div>
+        <div style="display: flex; gap: 1.2rem; align-items: center">
+          <div style="font-weight: 800; font-size: 1.05rem">
+            +<span id="bott-kpi-4">10</span>
+          </div>
+          <div class="muted">Years Experience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading overlay (simulates the loading screen) -->
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div class="loader" role="status" aria-live="polite">
+        <div class="ring" aria-hidden></div>
+        <div class="dots" aria-hidden>
+          <div class="dot red"></div>
+          <div class="dot blue"></div>
+          <div class="dot green"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div style="text-align: center; color: var(--muted)">
+        © 2025 Al-Majeed Training Ltd.
+      </div>
+    </footer>
+
+    <script>
+      // Simple form validation + UI flow (frontend-only)
+      const form = document.getElementById("bookingForm");
+      const overlay = document.getElementById("overlay");
+      const success = document.getElementById("success");
+      const refBadge = document.getElementById("refBadge");
+      const submitBtn = document.getElementById("submitBtn");
+      const newBookBtn = document.getElementById("newBook");
+
+      const validators = {
+        name: (v) => v.trim().length >= 2,
+        email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+        phone: (v) => /^[+0-9 ()-]{7,20}$/.test(v),
+        date: (v) => {
+          if (!v) return false;
+          const chosen = new Date(v);
+          chosen.setHours(0, 0, 0, 0);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          return chosen >= today;
+        },
+      };
+
+      function markFieldInvalid(el, state) {
+        const f = el.closest(".field");
+        if (!f) return;
+        if (state) f.classList.add("invalid");
+        else f.classList.remove("invalid");
+      }
+
+      function validateAll() {
+        let ok = true;
+        // name
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const phone = document.getElementById("phone");
+        const date = document.getElementById("date");
+
+        if (!validators.name(name.value)) {
+          markFieldInvalid(name, true);
+          ok = false;
+        } else markFieldInvalid(name, false);
+        if (!validators.email(email.value)) {
+          markFieldInvalid(email, true);
+          ok = false;
+        } else markFieldInvalid(email, false);
+        if (!validators.phone(phone.value)) {
+          markFieldInvalid(phone, true);
+          ok = false;
+        } else markFieldInvalid(phone, false);
+        if (!validators.date(date.value)) {
+          markFieldInvalid(date, true);
+          ok = false;
+        } else markFieldInvalid(date, false);
+
+        return ok;
+      }
+
+      form.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        if (!validateAll()) {
+          // focus first invalid
+          const firstInvalid = form.querySelector(
+            ".field.invalid input, .field.invalid textarea, .field.invalid select"
+          );
+          firstInvalid && firstInvalid.focus();
+          return;
+        }
+
+        // show loading overlay -> simulate network -> show success
+        overlay.classList.add("active");
+        submitBtn.disabled = true;
+
+        // generate a simple ref code
+        const ref =
+          "AMJ-" + Math.random().toString(36).slice(2, 9).toUpperCase();
+        // simulate short loading, then show success screen using setTimeout
+        setTimeout(() => {
+          overlay.classList.remove("active");
+          // hide form and show success
+          form.style.display = "none";
+          success.classList.add("active");
+          refBadge.textContent = "REF: " + ref;
+          submitBtn.disabled = false;
+          // scroll to success
+          success.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 1300); // 1.3s - small, snappy
+      });
+
+      newBookBtn.addEventListener("click", () => {
+        // reset form and show again
+        form.reset();
+        form.style.display = "";
+        success.classList.remove("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // reset invalid visual on input
+      form.addEventListener("input", (e) => {
+        const t = e.target;
+        if (["name", "email", "phone", "date"].includes(t.id)) {
+          const ok = validators[t.id] ? validators[t.id](t.value) : true;
+          markFieldInvalid(t, !ok);
+        }
+      });
+
+      // KPIs count up
+      function animateCounters(selector) {
+        const els = document.querySelectorAll(selector);
+        els.forEach((el) => {
+          const end = Number(el.dataset.count || el.textContent || 0);
+          let cur = 0;
+          const step = Math.max(1, Math.floor(end / 60));
+          const id = setInterval(() => {
+            cur += step;
+            if (cur >= end) {
+              cur = end;
+              clearInterval(id);
+            }
+            el.textContent = cur;
+          }, 12);
+        });
+      }
+      // run on load
+      window.addEventListener("load", () => {
+        animateCounters(".kpi .num");
+      });
+
+      // lightweight date min = today
+      (function initDateMin() {
+        const d = new Date();
+        const iso = d.toISOString().split("T")[0];
+        const date = document.getElementById("date");
+        date.setAttribute("min", iso);
+      })();
+    </script>
+  </body>
+</html>

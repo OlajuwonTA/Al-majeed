@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About Us — Al-Majeed Hospital</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *{
+        text-decoration: none;
+      }
+      :root {
+        --bg: #f9fafb;
+        --card: #fff;
+        --muted: #475569;
+        --text: #0f172a;
+        --primary: #10b981;
+        --accent: #0ea5e9;
+        --border: #e6e9ee;
+        --radius: 16px;
+        --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+      body {
+        font-family: Inter, sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        width: min(1100px, 100% - 2rem);
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      header,
+      footer {
+        background: #fff;
+        border-radius: 12px;
+        margin: 1rem auto;
+        padding: 0.8rem 1.2rem;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 800;
+      }
+      .logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--accent), #1d4ed8);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .btn {
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      h1 {
+        font-size: 1.8rem;
+        margin: 0.8rem 0;
+      }
+      p.lead {
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+      }
+
+      /* about section */
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: center;
+        margin-top: 1.5rem;
+      }
+      .about img {
+        width: 100%;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .about p {
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .more {
+        display: none;
+      }
+      .read-btn {
+        color: var(--primary);
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* stats */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        text-align: center;
+        margin-top: 2rem;
+      }
+      .stat {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+      .stat h2 {
+        margin: 0.2rem 0;
+        font-size: 1.5rem;
+        color: var(--primary);
+      }
+      .stat p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      footer {
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      @media (max-width: 768px) {
+        .about {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div class="brand">
+        <div class="logo">AA</div>
+        Al-Majeed Hospital
+      </div>
+      <nav>
+        <a class="btn btn-ghost" href="index.html">Home</a>
+        <a class="btn btn-ghost" href="services.html">Services</a>
+        <a class="btn btn-ghost" href="doctors.html">Doctors</a>
+        <a class="btn btn-primary" href="book.html">Book Now</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1>About Al-Majeed Hospital</h1>
+
+      <div class="about">
+        <img src="images\arseny-togulev-DE6rYp1nAho-unsplash.jpg" alt="Al-Majeed Hospital" />
+        <div>
+          <p>
+            Founded by Pharmacist Muslihudeen Tijani Adekilekun, a UK-based
+            pharmacist and philanthropist, the hospital was born out of a tragic
+            but transformative event — the untimely death of our beloved
+            brother, Majeed Tijani Adekilekun. Majeed lost his life due to the
+            absence of competent and quality medical care when he needed it
+            most. This heartbreaking loss inspired a passion in us to ensure no
+            one else in the community would have to suffer such a fate.
+          </p>
+          <p class="more">
+            Al-Majeed Hospital stands as a living tribute to Majeed’s memory — a
+            place where every life matters, and every patient is treated with
+            dignity, urgency, and expert care. Situated in Ede, Osun State,
+            Nigeria, the hospital is led by Dr. Y. Obasun Olaniran, our trusted
+            Lead Medical Officer, and supported by a dedicated team of skilled
+            doctors, nurses, pharmacists, and healthcare professionals.
+            Together, we offer world-class medical care with a human touch.
+          </p>
+          <span class="read-btn" onclick="toggleRead()">Read More...</span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <h2>+246</h2>
+          <p>Happy Patients</p>
+        </div>
+        <div class="stat">
+          <h2>+29</h2>
+          <p>Branches</p>
+        </div>
+        <div class="stat">
+          <h2>+30</h2>
+          <p>Senior Doctors</p>
+        </div>
+        <div class="stat">
+          <h2>+10</h2>
+          <p>Years Experience</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="container">
+      © 2025 Al-Majeed Training Ltd. | All Rights Reserved
+    </footer>
+
+    <script>
+      function toggleRead() {
+        const more = document.querySelector(".more");
+        const btn = document.querySelector(".read-btn");
+        if (more.style.display === "inline") {
+          more.style.display = "none";
+          btn.textContent = "Read More...";
+        } else {
+          more.style.display = "inline";
+          btn.textContent = "Read Less";
+        }
+      }
+    </script>
+  </body>
+</html>

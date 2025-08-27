@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Al‑Majeed Hospital — Comprehensive Care</title>
+    <meta
+      name="description"
+      content="Al‑Majeed Hospital — compassionate, expert‑led care. Doctors, services, booking, contact and more."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* -----------------------------
+       Reset + Theme
+    ----------------------------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      * {
+        margin: 0;
+        
+        text-decoration: none;
+      
+      }
+      img,
+      svg,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+      input,
+      button,
+      select,
+      textarea {
+        font: inherit;
+      }
+      :root {
+        --bg: #f3f5f8; /* page bg */
+        --card: #fff;
+        --text: #0f172a; /* slate-900 */
+        --muted: #475569; /* slate-600 */
+        --primary: #10b981; /* emerald */
+        --primary-600: #059669;
+        --accent: #0ea5e9; /* sky */
+        --accent-600: #0284c7;
+        --border: #e5e7eb; /* gray-200 */
+        --ring: rgba(14, 165, 233, 0.25);
+        --radius: 18px;
+        --r-sm: 12px;
+        --r-lg: 24px;
+        --shadow: 0 8px 24px rgba(2, 6, 23, 0.08);
+        --container: 1200px;
+      }
+      body {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial;
+        background: var(--bg);
+        color: var(--text);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .container {
+        width: min(var(--container), 100% - 2rem);
+        margin-inline: auto;
+      }
+
+      /* -----------------------------
+       Topbar + Header
+    ----------------------------- */
+      .topbar {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar .row {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .topbar .left,
+      .topbar .right {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: saturate(1.4) blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 900;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--accent), var(--accent-600));
+        color: #fff;
+        box-shadow: var(--shadow);
+      }
+      .navlinks {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      .navlinks a {
+        padding: 0.55rem 0.9rem;
+        border-radius: 999px;
+        color: var(--muted);
+      }
+      .navlinks a:hover {
+        background: #e2f2ff;
+        color: #0c4a6e;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.4rem 0.6rem;
+      }
+      .search input {
+        border: 0;
+        outline: 0;
+        width: 160px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: linear-gradient(180deg, var(--primary), var(--primary-600));
+        color: #fff;
+        box-shadow: 0 12px 22px rgba(16, 185, 129, 0.35);
+      }
+      .btn-ghost {
+        background: transparent;
+        border-color: var(--border);
+        color: var(--muted);
+      }
+
+      /* -----------------------------
+       Hero
+    ----------------------------- */
+      .hero {
+        background: #fff;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+        padding: 2rem 0;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #e8fff6;
+        color: #065f46;
+        border: 1px solid #bbf7d0;
+        padding: 0.3rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 2.4vw + 1rem, 3rem);
+        line-height: 1.12;
+        margin-top: 0.6rem;
+      }
+      .sub {
+        margin-top: 0.7rem;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+      .hero-visual {
+        position: relative;
+        min-height: 340px;
+      }
+      .blob {
+        position: absolute;
+        inset: auto 0 0 auto;
+        width: 70%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          80% 80% at 50% 40%,
+          #1d4ed8 0%,
+          #1d4ed8 35%,
+          #0ea5e9 100%
+        );
+        transform: translate(10%, 10%);
+        filter: drop-shadow(0 20px 40px rgba(2, 6, 23, 0.18));
+      }
+      .doctor {
+        position: relative;
+        width: min(400px, 90%);
+        margin-left: auto;
+        z-index: 2;
+      }
+
+      /* KPIs */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .kpi .num {
+        font-weight: 900;
+        font-size: 1.4rem;
+      }
+      .kpi .label {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Mission / Vision */
+      .mv {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .card .pad {
+        padding: 1rem;
+      }
+      .mv .mission {
+        background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 60%);
+        color: #fff;
+      }
+      .mv .vision {
+        background: linear-gradient(135deg, #10b981 0%, #16a34a 60%);
+        color: #fff;
+      }
+      .mv h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.4rem;
+      }
+      .mv small {
+        display: block;
+        margin-top: 0.7rem;
+        opacity: 0.9;
+      }
+
+      /* Story row */
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 1.5rem;
+        align-items: center;
+        padding: 1.5rem 0;
+      }
+      .story p {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      /* Ratings */
+      .ratings {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 1rem 0;
+        color: var(--muted);
+      }
+
+      /* Services */
+      .section {
+        padding: 2rem 0;
+      }
+      .section h2 {
+        font-size: 1.6rem;
+        text-align: center;
+        margin-bottom: 1.1rem;
+      }
+      .services {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .svc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .svc .img {
+        width: 220px;
+        max-width: 70%;
+        /* aspect-ratio: 1; */
+        border-radius: 50%;
+        margin: 0.2rem auto 1rem;
+        overflow: hidden;
+      }
+      .svc h4 {
+        font-size: 1.05rem;
+      }
+      .svc p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-top: 0.35rem;
+      }
+
+      /* Partners */
+      .partners {
+        background: #fff;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .partners .row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.2rem 0;
+      }
+      .ticker {
+        display: flex;
+        gap: 2.2rem;
+        align-items: center;
+        overflow: hidden;
+      }
+      .ticker-track {
+        display: flex;
+        gap: 2.2rem;
+        animation: ticker 24s linear infinite;
+      }
+      .partner {
+        height: 28px;
+        opacity: 0.8;
+      }
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Trust / Features */
+      .trust {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 1.2rem;
+        align-items: center;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .feature {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+      .feature h5 {
+        font-size: 1.05rem;
+        margin-bottom: 0.35rem;
+      }
+      .feature p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .t {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+      .t .who {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        margin-bottom: 0.6rem;
+      }
+      .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #e2e8f0;
+      }
+      .t p {
+        color: var(--muted);
+      }
+
+      /* Footer */
+      .footer {
+        background: #0b1020;
+        color: #e5e7eb;
+        margin-top: 2rem;
+      }
+      .footer .grid {
+        display: grid;
+        grid-template-columns: 1.2fr repeat(3, 1fr);
+        gap: 1.4rem;
+        padding: 2rem 0;
+      }
+      .footer h6 {
+        font-size: 1rem;
+        margin-bottom: 0.6rem;
+        color: #fff;
+      }
+      .footer a {
+        color: #cbd5e1;
+      }
+      .footnote {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1rem 0;
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      /* Utilities */
+      .mt-1 {
+        margin-top: 0.25rem;
+      }
+      .mt-2 {
+        margin-top: 0.5rem;
+      }
+      .mt-3 {
+        margin-top: 0.75rem;
+      }
+      .mt-4 {
+        margin-top: 1rem;
+      }
+      .lead {
+        font-weight: 800;
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .mv,
+        .story,
+        .trust {
+          grid-template-columns: 1fr;
+        }
+        .services {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .testimonials {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .search input {
+          width: 120px;
+        }
+      }
+      @media (max-width: 620px) {
+        .navlinks {
+          display: none;
+        }
+        .services {
+          grid-template-columns: 1fr;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+        .footer .grid {
+          grid-template-columns: 1fr;
+        }
+        .ratings {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="container row">
+        <div class="left">
+          <span>Eleyele Community, Oke Yidi, Ede, Osun State</span>
+          <span>•</span>
+          <a href="tel:+2347010455020">+234 701 045 5020</a>
+        </div>
+        <div class="right">
+          <a class="btn btn-ghost" href="#contact">Contact Us</a>
+          <a class="btn btn-primary" href="book.html">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <nav class="container nav">
+        <a class="brand" href="#">
+          <span class="logo">AA</span>
+          <span>Al‑Majeed Hospital</span>
+        </a>
+        <div class="navlinks">
+          <a href="#home" class="active">Home</a>
+          <a href="doctors.html">Doctors</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="search">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M21 21l-4.35-4.35"
+              stroke="#64748b"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="11" cy="11" r="7" stroke="#64748b" stroke-width="2" />
+          </svg>
+          <input type="search" placeholder="Search…" aria-label="Search" />
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container wrap">
+        <div>
+          <span class="eyebrow">LIVE YOUR LIFE</span>
+          <h1>
+            We Care About Your <span style="color: var(--primary)">Health</span>
+          </h1>
+          <p class="sub">
+            A beacon of hope and healing, built on compassion, personal trust,
+            and an unshakeable commitment to quality healthcare for all.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="book.html">Book an Appointment</a>
+            <a class="btn btn-ghost" href="#services">Explore Services</a>
+          </div>
+          <div class="kpis mt-4">
+            <div class="kpi">
+              <div class="num" data-count="246">0</div>
+              <div class="label">Happy Patients</div>
+            </div>
+            <div class="kpi">
+              <div class="num" data-count="29">0</div>
+              <div class="label">Branches</div>
+            </div>
+            <div class="kpi">
+              <div class="num" data-count="30">0</div>
+              <div class="label">Senior Doctors</div>
+            </div>
+            <div class="kpi">
+              <div class="num" data-count="10">0</div>
+              <div class="label">Years Experience</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="blob"></div>
+          <!-- Replace with your exported PNG of doctor -->
+          <img
+            class="doctor"
+            src="images\front-view-smiley-man-wearing-lab-coat (2).png"
+            alt="Smiling doctor"
+          />
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Mission / Vision / Location -->
+      <section class="section">
+        <div class="mv">
+          <article class="card mission">
+            <div class="pad">
+              <h3>Our Mission</h3>
+              <p>
+                To provide exceptional, patient‑focused healthcare services
+                through modern facilities, skilled professionals, and a
+                compassionate approach — ensuring that no one is left behind in
+                moments of medical need.
+              </p>
+              <small>Emergency available 24/7</small>
+            </div>
+          </article>
+          <article class="card vision">
+            <div class="pad">
+              <h3>Our Vision</h3>
+              <p>
+                To become a trusted healthcare institution in Nigeria — a symbol
+                of excellence, compassion, and innovation — inspired by personal
+                loss and driven by the belief that every life is worth saving.
+              </p>
+              <small>Quality & Safety at the core</small>
+            </div>
+          </article>
+        </div>
+        <div class="story mt-4">
+          <img
+            src="images\portrait-smiley-student-wheelchair.jpg"
+            alt="Nurse assisting patient in wheelchair"
+          />
+          <div>
+            <h3 class="lead">
+              We don’t just treat illnesses — we honor lives.
+            </h3>
+            <p class="mt-2">
+              From the legacy of one life lost too soon, we built a home for
+              healing — where every patient is given the chance their loved ones
+              hoped for.
+            </p>
+          </div>
+        </div>
+        <!-- <div class="ratings">
+          <div><strong>4.7</strong> / 5 ⭐⭐⭐⭐⭐</div>
+          <div>Facebook <strong>4.7/5</strong> (2100 reviews)</div>
+          <div>Google <strong>4.6/5</strong> (1100 reviews)</div>
+        </div> -->
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="section">
+        <h2>Some Of Our Medical Services</h2>
+        <div class="services mt-2">
+          <div class="svc">
+            <div class="img">
+              <img
+                src="images\african-american-specialist-evaluates-body-posture-old-man.jpg"
+                alt="Kidney transplantation"
+              />
+            </div>
+            <h4>Kidney Transplantation</h4>
+            <p>
+              Advanced transplant program with expert surgeons and post‑op care.
+            </p>
+          </div>
+          <div class="svc">
+            <div class="img">
+              <img
+                src="images\injured-man-doing-physiotherapy-exercises-walking.jpg"
+                alt="Orthopedics & trauma"
+              />
+            </div>
+            <h4>Orthopedics & Trauma</h4>
+            <p>Fracture management, joint care and sports injury clinic.</p>
+          </div>
+          <div class="svc">
+            <div class="img">
+              <img
+                src="images\patient-couch-doctor-makes-ultrasound-diagnosis-man-white-uniform.jpg"
+                alt="Mother & child care"
+              />
+            </div>
+            <h4>Obstetrics & Gynaecology</h4>
+            <p>Maternity, neonatal, and women’s health services.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Partners ticker -->
+    <section class="partners">
+      <div class="container row">
+        <h2 style="text-align: center">Our Partners</h2>
+        <div class="ticker mt-2" aria-label="Partner logos carousel">
+          <div class="ticker-track">
+            <img class="partner" src="images\download.png" alt="One Medical" />
+            <img class="partner" src="images\download (1).png" alt="Novartis" />
+            <img class="partner" src="images\Merck_Logo.svg" alt="MERCK" />
+            <img
+              class="partner"
+              src="images\quick-heal-logo-png_seeklogo-296886.png"
+              alt="Quick Heal"
+            />
+            <img class="partner" src="images\nhis-national-health-insurance-scheme-ghana7383.logowik.com.webp" alt="NHIS" />
+            <!-- duplicate for seamless loop -->
+            <!-- <img
+              class="partner"
+              src="assets/partners/one-medical.svg"
+              alt="One Medical"
+            />
+            <img
+              class="partner"
+              src="assets/partners/novartis.svg"
+              alt="Novartis"
+            />
+            <img class="partner" src="assets/partners/merck.svg" alt="MERCK" />
+            <img
+              class="partner"
+              src="assets/partners/quickheal.svg"
+              alt="Quick Heal"
+            />
+            <img class="partner" src="assets/partners/nhis.svg" alt="NHIS" /> -->
+              <img class="partner" src="images\download.png" alt="One Medical" />
+            <img class="partner" src="images\download (1).png" alt="Novartis" />
+            <img class="partner" src="images\Merck_Logo.svg" alt="MERCK" />
+            <img
+              class="partner"
+              src="images\quick-heal-logo-png_seeklogo-296886.png"
+              alt="Quick Heal"
+            />
+            <img class="partner" src="images\nhis-national-health-insurance-scheme-ghana7383.logowik.com.webp" alt="NHIS" />
+
+              <img class="partner" src="images\download.png" alt="One Medical" />
+            <img class="partner" src="images\download (1).png" alt="Novartis" />
+            <img class="partner" src="images\Merck_Logo.svg" alt="MERCK" />
+            <img
+              class="partner"
+              src="images\quick-heal-logo-png_seeklogo-296886.png"
+              alt="Quick Heal"
+            />
+            <img class="partner" src="images\nhis-national-health-insurance-scheme-ghana7383.logowik.com.webp" alt="NHIS" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Why People Trust Us -->
+      <section class="section" id="about">
+        <h2 style="text-align: center; color: var(--primary)">
+          Why People Trust Us
+        </h2>
+        <div class="trust mt-2">
+          <img src="images\cheerful-ethnic-medic-with-papers.jpg" alt="Doctor on phone smiling" />
+          <div class="cols">
+            <div class="feature">
+              <h5>Easy Access to Care</h5>
+              <p>
+                Every aspect of your care is coordinated so you get exactly what
+                you need, quickly.
+              </p>
+            </div>
+            <div class="feature">
+              <h5>Result Oriented</h5>
+              <p>
+                We prioritize outcomes and communicate clearly so our results
+                speak for us.
+              </p>
+            </div>
+            <div class="feature">
+              <h5>Modern Facilities</h5>
+              <p>
+                Well‑equipped theatres, ICUs and diagnostics with strict safety
+                protocols.
+              </p>
+            </div>
+            <div class="feature">
+              <h5>Compassionate Team</h5>
+              <p>
+                We treat every patient like family — with dignity and empathy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section" id="testimonials">
+        <h2 style="text-align: center">Some Of Our Clients Comments</h2>
+        <div class="testimonials mt-2">
+          <article class="t">
+            <div class="who">
+              <div class="avatar">
+                <img class="avatar" src="images\seyi.jpg" alt="Ahmad Seyi" />
+              </div>
+              <div>
+                <strong>Ahmad Seyi</strong>
+                <div class="muted">Dialysis Patient</div>
+              </div>
+            </div>
+            <p>
+              “I recognize the dialysis nurses — the ICU nurses, and some of the
+              ward nurses. They took care of me when I was a patient. Thanks for
+              all you do.”
+            </p>
+          </article>
+          <article class="t">
+            <div class="who">
+              <div class="avatar">
+                <img class="avatar" src="images\wo.jpg" alt="Ahmad Seyi" />
+              </div>
+              <div>
+                <strong>Tijani Abdulsamad</strong>
+                <div class="muted">Recovered Patient</div>
+              </div>
+            </div>
+            <p>
+              “Al‑Majeed Hospital has raised the bar so high that I cannot
+              settle for less when it comes to healthcare.”
+            </p>
+          </article>
+          <article class="t">
+            <div class="who">
+              <div class="avatar">
+                 <img class="avatar" src="images\mj.jpg" alt="Ahmad Seyi" />
+              </div>
+              <div>
+                <strong>Moshood Mujtaba</strong>
+                <div class="muted">Surgery Patient</div>
+              </div>
+            </div>
+            <p>
+              “I had an operation done there and I was really impressed with the
+              type of service and attention. I don’t even need a family to care
+              for me.”
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="container grid">
+        <div>
+          <div class="brand">
+            <span class="logo">AA</span
+            ><span style="margin-left: 0.4rem; font-weight: 800"
+              >Al‑Majeed Hospital</span
+            >
+          </div>
+          <p class="mt-3" style="color: #cbd5e1">
+            13, Eleyele Street, OFF Abere Road, Oke Yidi, Ede, Osun State,
+            Nigeria
+          </p>
+        </div>
+        <div>
+          <h6>About</h6>
+          <ul style="display: grid; gap: 0.4rem">
+            <li><a href="#about">Overview</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Investors</a></li>
+            <li><a href="#">Press Release</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Specialities</h6>
+          <ul style="display: grid; gap: 0.4rem">
+            <li><a href="#services">Anaesthesiology</a></li>
+            <li><a href="#services">Dermatology</a></li>
+            <li><a href="#services">Ophthalmology</a></li>
+            <li><a href="#services">Oncology</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Patients & Visitors</h6>
+          <ul style="display: grid; gap: 0.4rem">
+            <li><a href="book.html">Appointments</a></li>
+            <li><a href="#">Admissions</a></li>
+            <li><a href="#">Medical Records</a></li>
+            <li><a href="#">Ask your Doctors</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footnote">
+        <div class="container">
+          © Copyright 2025 · Al‑Majeed Training Ltd. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Active link on scroll (basic)
+      const links = document.querySelectorAll(".navlinks a");
+      const targets = [...links]
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              links.forEach((l) => l.classList.remove("active"));
+              const id = "#" + e.target.id;
+              const link = document.querySelector(`.navlinks a[href="${id}"]`);
+              link && link.classList.add("active");
+            }
+          });
+        },
+        { rootMargin: "-40% 0px -55%" }
+      );
+      targets.forEach((t) => obs.observe(t));
+
+      // Count‑up animation for KPIs
+      const counters = document.querySelectorAll(".kpi .num");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const end = +el.dataset.count || 0;
+              let now = 0;
+              const step = Math.ceil(end / 80);
+              const tick = () => {
+                now += step;
+                if (now > end) now = end;
+                el.textContent = now;
+                if (now < end) requestAnimationFrame(tick);
+              };
+              tick();
+              io.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      counters.forEach((c) => io.observe(c));
+
+      // Smooth scroll for internal links
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = a.getAttribute("href");
+        const node = document.querySelector(id);
+        if (!node) return;
+        e.preventDefault();
+        node.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    </script>
+  </body>
+</html>
